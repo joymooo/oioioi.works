@@ -192,10 +192,10 @@ a.row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .home-hero { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-top: 150px; padding-bottom: 40px; overflow: hidden; }
 .home-hero h1 { position: relative; z-index: 2; font-size: 11vw; white-space: nowrap; }
 .home-hero .tagline { position: relative; z-index: 2; margin-top: 22px; text-align: right; font-size: max(12px, 1.3vw); letter-spacing: -0.06em; }
-.home-hero .stage { position: relative; flex: 1; min-height: 160px; margin-top: 8px; }
-.home-hero .intro { position: absolute; left: 0; bottom: 20px; width: 340px; }
+.home-hero .stage { position: relative; flex: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; min-height: 160px; margin-top: 8px; padding-bottom: 20px; }
+.home-hero .intro { width: 340px; }
 .home-hero .intro p + p { margin-top: 6px; }
-.home-hero .latest { position: absolute; right: 0; bottom: 20px; text-align: right; }
+.home-hero .latest { text-align: right; }
 .home-hero .scroll { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .projects { position: relative; padding-top: 140px; padding-bottom: 160px; background: var(--paper); overflow: hidden; overflow: clip; }
 .projects .head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 48px; }
@@ -271,8 +271,8 @@ body.theme-promo { background: #d3cab9; }
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
   .home-hero { padding-top: 110px; padding-bottom: 32px; }
-  .home-hero .stage { display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; margin-top: 24px; }
-  .home-hero .intro, .home-hero .latest { position: static; width: auto; text-align: left; }
+  .home-hero .stage { flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 28px; margin-top: 24px; padding-bottom: 0; }
+  .home-hero .intro, .home-hero .latest { width: auto; text-align: left; }
   .home-hero .scroll { display: none; }
   .home-hero .latest > span { justify-content: flex-start !important; }
   .projects .head { gap: 12px; }
@@ -307,9 +307,9 @@ body.theme-promo { background: #d3cab9; }
   .home-hero { padding-top: 64px; padding-bottom: 20px; }
   .home-hero h1 { font-size: min(11vw, 19svh); }
   .home-hero .tagline { margin-top: 12px; }
-  .home-hero .stage { display: block; min-height: 110px; }
-  .home-hero .intro { position: absolute; left: 0; bottom: 0; width: min(420px, 55vw); }
-  .home-hero .latest { position: absolute; right: 0; bottom: 0; text-align: right; }
+  .home-hero .stage { flex-direction: row; align-items: flex-end; min-height: 110px; padding-bottom: 0; }
+  .home-hero .intro { width: min(420px, 55vw); }
+  .home-hero .latest { text-align: right; }
   .home-hero .latest > span { justify-content: flex-end !important; }
   .home-hero .scroll { display: none; }
 
