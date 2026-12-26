@@ -94,6 +94,14 @@ a:hover .arrow { transform: translateX(6px); }
 }
 .chrome > * { pointer-events: auto; }
 .chrome .logo img { height: 16px; width: auto; }
+.chrome .logo svg, .menu-top .logo svg { display: block; height: 16px; width: auto; fill: currentColor; }
+.theme-accent .chrome .logo, .theme-accent .menu-top .logo { color: var(--theme-accent); }
+.theme-accent .chrome .pill, .theme-accent .menu-top .pill { background: var(--theme-accent); }
+/* the menu bar floats over older pages, so their first heading starts below it */
+.theme-accent .hero .panel-head { padding-top: calc(4vw + 60px); }
+@media (max-width: 760px) { .theme-accent .hero .panel-head { padding-top: 84px; } }
+/* older pages load their own stylesheet after this one; keep the menu on this site's spacing and colours */
+.theme-accent .chrome, .theme-accent .menu { --pad: clamp(20px, 2.8vw, 40px); --paper: #f4f2ee; --ink: #141414; font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-stretch: 125%; }
 .pill {
   display: inline-flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px;
   border: 0; border-radius: 999px; background: var(--ink); color: var(--paper);
@@ -208,31 +216,9 @@ a.row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .about .copy { grid-column: 8 / span 5; align-self: end; font-size: 18px; line-height: 1.5; font-stretch: 100%; }
 .about .copy p { margin-bottom: 18px; }
 .about .fine { grid-column: 1 / -1; margin-top: 100px; margin-bottom: -100px; text-align: center; font-size: 13px; font-stretch: 100%; color: rgba(244, 242, 238, .55); }
-.about .pill { background: var(--gold); color: var(--ink); margin-top: 14px; }
 
 /* ---------- Project page (Magnolia) ---------- */
-.p-hero { position: relative; height: 900px; overflow: hidden; }
-.p-hero .hero-img { position: absolute; left: 0; top: 140px; width: 100%; height: 680px; object-fit: contain; will-change: transform; }
-.p-hero h1 { position: absolute; top: 96px; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
-.p-hero h1 img { width: min(56vw, 820px); height: auto; mix-blend-mode: multiply; }
-.p-hero .bar { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; justify-content: space-between; align-items: end; }
-.split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; padding-top: 140px; padding-bottom: 120px; }
-.split .text { display: flex; flex-direction: column; gap: 28px; }
-.split h2, .over h2 { font-size: clamp(56px, 7.5vw, 124px); }
-.split figure, .over figure { margin: 0; }
-.split img, .over img { width: 100%; height: auto; object-fit: cover; }
-.over { position: relative; overflow: hidden; }
-.over .cap { position: absolute; left: var(--pad); right: var(--pad); bottom: 48px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
 .chip { padding: 10px 16px; border-radius: 999px; background: var(--paper); }
-.specs { padding-top: 40px; padding-bottom: 140px; }
-.specs h2 { font-size: clamp(48px, 6vw, 96px); margin-bottom: 40px; }
-.specs .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); font-stretch: 100%; }
-.specs .grid > div { padding: 22px 20px 26px 0; }
-.specs .k { font-size: 13px; color: var(--muted); }
-.specs .v { margin-top: 8px; font-size: 22px; font-weight: 700; }
-.cta { display: flex; flex-direction: column; align-items: center; gap: 36px; padding-top: 120px; padding-bottom: 120px; background: var(--ink); color: var(--paper); text-align: center; }
-.cta h2 { font-size: clamp(56px, 8vw, 132px); }
-.cta .pill { background: var(--gold); color: var(--ink); height: 60px; padding: 0 30px; font-weight: 700; }
 
 /* ---------- Magnolia, promo style (beige, serif headings) ---------- */
 body.theme-promo { background: #d3cab9; }
@@ -284,17 +270,6 @@ body.theme-promo { background: #d3cab9; }
   .about { grid-template-columns: 1fr; padding-top: 80px; padding-bottom: 80px; }
   .about .fine { margin-top: 56px; margin-bottom: -48px; }
   .about h2, .about .copy { grid-column: auto; }
-  .p-hero { height: auto; padding-top: 110px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 24px; }
-  .p-hero h1, .p-hero .hero-img, .p-hero .bar { position: static; }
-  .p-hero h1 { order: -1; }
-  .p-hero h1 img { width: 86vw; }
-  .p-hero .hero-img { height: auto; margin-top: 12px; }
-  .p-hero .bar { padding-top: 8px; }
-  .split { grid-template-columns: 1fr; padding-top: 72px; padding-bottom: 60px; }
-  .split > * { grid-column: auto !important; padding-left: 0 !important; }
-  .over .cap { position: static; padding: 24px var(--pad) 0; }
-  .specs .grid { grid-template-columns: 1fr; }
-  .cta { padding-top: 80px; padding-bottom: 80px; }
 }
 
 /* ---------- Phones and foldables turned sideways (iPhone Duo inner and outer screens, any phone in landscape) ----------
@@ -312,18 +287,7 @@ body.theme-promo { background: #d3cab9; }
   .home-hero .latest > span { justify-content: flex-end !important; }
   .home-hero .scroll { display: none; }
 
-  .p-hero { height: 100vh; height: 100svh; padding: 0; display: block; }
-  .p-hero .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; }
-  .p-hero h1 { position: absolute; top: 60px; }
-  .p-hero h1 img { width: min(44vw, 620px); }
-  .p-hero .bar { position: absolute; bottom: 16px; padding: 0 var(--pad); }
 
-  .split { grid-template-columns: 1fr; gap: 20px; padding-top: 56px; padding-bottom: 0; }
-  .split > * { grid-column: auto !important; padding-left: 0 !important; }
-  .split figure { order: 2; margin: 0 calc(var(--pad) * -1); }
-  .split img, .over img { height: 100vh; height: 100svh; aspect-ratio: auto !important; object-fit: cover; }
-  .over .cap { position: absolute; bottom: 20px; padding: 0; }
-  .specs .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .menu .row { min-height: 0; padding: 6px 0; }
   .menu .row .banner { width: min(46vw, 620px); }
   .menu .row { grid-template-columns: 1fr auto 1fr; }
