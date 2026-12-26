@@ -207,6 +207,7 @@ a.row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .about h2 { grid-column: span 6; font-size: clamp(56px, 8.6vw, 124px); }
 .about .copy { grid-column: 8 / span 5; align-self: end; font-size: 18px; line-height: 1.5; font-stretch: 100%; }
 .about .copy p { margin-bottom: 18px; }
+.about .fine { grid-column: 1 / -1; margin-top: 100px; margin-bottom: -100px; text-align: center; font-size: 13px; font-stretch: 100%; color: rgba(244, 242, 238, .55); }
 .about .pill { background: var(--gold); color: var(--ink); margin-top: 14px; }
 
 /* ---------- Project page (Magnolia) ---------- */
@@ -281,6 +282,7 @@ body.theme-promo { background: #d3cab9; }
   .row .go { opacity: 1; transform: none; width: 24px; }
   .menu .row { min-height: 0; padding: 12px 0; }
   .about { grid-template-columns: 1fr; padding-top: 80px; padding-bottom: 80px; }
+  .about .fine { margin-top: 56px; margin-bottom: -48px; }
   .about h2, .about .copy { grid-column: auto; }
   .p-hero { height: auto; padding-top: 110px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 24px; }
   .p-hero h1, .p-hero .hero-img, .p-hero .bar { position: static; }
