@@ -9,7 +9,6 @@ The OIOIOI.WORKS website: plain HTML and CSS with no build step, hosted free on 
 | `index.html` | Home: hero, Projects list, About, footer (new design) |
 | `magnolia/` | Magnolia page in the Instagram promo style: beige, serif headings, and a swipe banner that slides sideways as you scroll (`data-swipe`) |
 | `fearless/` | Fearless product page (original design; not on sale, Buy buttons removed) |
-| `shop-fearless/` | Fearless shop page (orders closed) |
 | `kohi/` | Kohi **template**, not linked yet |
 | `projects/`, `about/` | Forward to the Projects and About sections of the home page |
 | `404.html` | Not-found page |
