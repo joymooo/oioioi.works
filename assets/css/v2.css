@@ -262,10 +262,8 @@ body.theme-promo { background: #d3cab9; }
 
 /* ---------- Footer ---------- */
 .foot { padding-top: 72px; padding-bottom: 40px; background: var(--paper); }
-.foot .links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; font-size: 15px; font-stretch: 100%; }
-.foot .links nav { display: flex; gap: 28px; }
-.foot .mark { width: 100%; height: auto; margin-top: 72px; }
-.foot .fine { display: flex; justify-content: space-between; margin-top: 20px; font-size: 13px; font-stretch: 100%; color: var(--muted); }
+.foot .mark { width: 100%; height: auto; }
+.foot .fine { margin-top: 20px; text-align: center; font-size: 13px; font-stretch: 100%; color: var(--muted); }
 
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
