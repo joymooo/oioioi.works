@@ -239,14 +239,10 @@ a.row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   .projects .head { gap: 12px; }
   .projects { padding-top: 80px; padding-bottom: 90px; }
   .projects .row { height: 120px; }
-  .row { grid-template-columns: 1fr auto; row-gap: 10px; }
-  .row .meta { grid-column: 1 / -1; order: -1; }
-  .row .slide:nth-child(2) { justify-content: flex-start !important; }
-  .row .banner { width: 84vw; margin-left: -6vw; }
+  .row { grid-template-columns: 0 1fr auto; column-gap: 0; }
+  .row .banner { width: min(72vw, 520px); }
   .row .go { opacity: 1; transform: none; width: 24px; }
-  .menu .row { min-height: 0; padding: 12px 0; grid-template-columns: 0 1fr auto; column-gap: 0; }
-  .menu .row .banner { width: min(72vw, 520px); margin-left: 0; }
-  .menu .row .slide:nth-child(2) { justify-content: center !important; }
+  .menu .row { min-height: 0; padding: 12px 0; }
   .about { grid-template-columns: 1fr; padding-top: 80px; padding-bottom: 80px; }
   .about h2, .about .copy { grid-column: auto; }
   .p-hero { height: auto; padding-top: 110px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 24px; }
