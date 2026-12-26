@@ -78,10 +78,27 @@
   /* ---------- Scroll: parallax hero photo + reading progress ---------- */
   var hero = document.querySelector('[data-parallax]');
   function ease(t) { t = Math.min(Math.max(t, 0), 1); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  // swipe banner: starts like the first carousel image (first half of the line, keyboard cut at the right edge),
+  // ends with the whole sentence on one line (two on narrow screens) and the keyboard centred
   var swipes = Array.prototype.map.call(document.querySelectorAll('[data-swipe]'), function (el) {
-    return { el: el, strip: el.querySelector('.strip'), dots: Array.prototype.slice.call(el.querySelectorAll('.dots i')) };
+    el.classList.add('js');
+    return { el: el, t1: el.querySelector('.t1'), t2: el.querySelector('.t2'), kb: el.querySelector('.kb') };
   });
-  window.addEventListener('resize', function () { requestAnimationFrame(onScroll); });
+  function measureSwipe(sw) {
+    var vw = window.innerWidth, fs = parseFloat(getComputedStyle(sw.t1).fontSize) || 40;
+    var w1 = sw.t1.offsetWidth, w2 = sw.t2.offsetWidth, gap = fs * 0.24, total = w1 + gap + w2;
+    sw.x1a = vw * 0.945 - w1;                // first frame: line ends near the right edge
+    sw.x2a = vw * 1.06;                      // second half waits off screen
+    if (total <= vw * 0.9) { sw.x1b = (vw - total) / 2; sw.x2b = sw.x1b + w1 + gap; sw.y2 = 0; }
+    else { sw.x1b = (vw - w1) / 2; sw.x2b = (vw - w2) / 2; sw.y2 = sw.t1.offsetHeight; }
+    sw.vw = vw;
+    sw.kScale = Math.min(1, vw * 0.92 / (sw.kb.offsetWidth || vw));   // phones: the wide keyboard settles to fit
+  }
+  function measureAll() { swipes.forEach(measureSwipe); onScroll(); }
+  window.addEventListener('resize', function () { requestAnimationFrame(measureAll); });
+  window.addEventListener('load', measureAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAll);
   var bar = document.querySelector('.progress');
   var ticking = false;
   function onScroll() {
@@ -101,13 +118,43 @@
       var r = sw.el.getBoundingClientRect(), run = sw.el.offsetHeight - window.innerHeight;
       var p = run > 0 ? Math.min(Math.max(-r.top / run, 0), 1) : 0;
       var s = reduced() ? (p > 0.5 ? 1 : 0) : ease((p - 0.18) / 0.64);   // hold, swipe, hold
-      sw.strip.style.transform = 'translate3d(' + (-s * window.innerWidth).toFixed(1) + 'px,0,0)';
-      sw.dots.forEach(function (d, i) { d.classList.toggle('on', i === (s >= 0.5 ? 1 : 0)); });
+      if (sw.vw !== window.innerWidth) measureSwipe(sw);
+      sw.t1.style.transform = 'translate3d(' + lerp(sw.x1a, sw.x1b, s).toFixed(1) + 'px,0,0)';
+      sw.t2.style.transform = 'translate3d(' + lerp(sw.x2a, sw.x2b, s).toFixed(1) + 'px,' + sw.y2.toFixed(1) + 'px,0)';
+      sw.kb.style.transform = 'translate3d(' + lerp(sw.vw, sw.vw / 2, s).toFixed(1) + 'px,0,0) translate(-50%,-50%) scale(' + lerp(1, sw.kScale, s).toFixed(4) + ')';
     });
     ticking = false;
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+
+  /* ---------- Snappy jump to a section for in-page links ---------- */
+  var jumpRaf = 0;
+  function stopJump() { cancelAnimationFrame(jumpRaf); jumpRaf = 0; }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stopJump, { passive: true }); });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    if (menu && menu.contains(a)) return;              // menu links close the menu and jump
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1), target = id && document.getElementById(id);
+      if (!target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      var start = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+      var end = Math.min(max, Math.max(0, target.getBoundingClientRect().top + start)), dist = end - start;
+      var done = function () {
+        history.pushState(null, '', '#' + id);
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      };
+      stopJump();
+      if (reduced() || Math.abs(dist) < 2) { window.scrollTo(0, end); done(); return; }
+      var dur = Math.min(720, 340 + Math.abs(dist) * 0.12), t0 = performance.now();
+      (function step(now) {
+        var t = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - t, 4);   // quick start, soft landing
+        window.scrollTo(0, start + dist * k);
+        if (t < 1) jumpRaf = requestAnimationFrame(step); else { jumpRaf = 0; done(); }
+      })(t0);
+    });
+  });
 
   /* ---------- Scroll-triggered reveals: only things below the first screen wait ---------- */
   if (!reduced() && 'IntersectionObserver' in window) {

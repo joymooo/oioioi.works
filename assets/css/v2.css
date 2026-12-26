@@ -243,20 +243,19 @@ body.theme-promo { background: #d3cab9; }
 
 .swipe { position: relative; height: 260vh; height: 260svh; border-top: 1px solid rgba(20, 20, 20, .18); }
 .swipe .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.swipe .strip { position: absolute; top: 0; bottom: 0; left: 0; width: 200vw; will-change: transform; }
-.swipe .t1, .swipe .t2 { position: absolute; top: 17svh; font-size: min(clamp(30px, 4.45vw, 64px), 9svh); line-height: 1.05; white-space: nowrap; }
-.swipe .t1 { right: calc(100vw + 5.5vw); text-align: right; }
-.swipe .t2 { left: calc(100vw + 4vw); }
-.swipe .kb { position: absolute; left: 100vw; top: 58%; width: min(1360px, 94vw, 104svh); transform: translate(-50%, -50%); }
+.swipe .t1, .swipe .t2 { position: absolute; left: 6vw; top: 17svh; font-size: min(clamp(30px, 3.9vw, 60px), 9svh); line-height: 1.05; white-space: nowrap; }
+.swipe .t2 { top: calc(17svh + 1.1em); }
+.swipe .kb { position: absolute; left: 50%; top: 58%; width: min(1360px, 94vw, 104svh); transform: translate(-50%, -50%); }
+/* with the script running, everything starts at the left edge and is placed by transform */
+.swipe.js .t1, .swipe.js .t2, .swipe.js .kb { left: 0; will-change: transform; }
+.swipe.js .t2 { top: 17svh; }
 
 .m-cta { display: flex; flex-direction: column; align-items: center; gap: 40px; padding-top: 120px; padding-bottom: 150px; text-align: center; }
 .m-cta h2 { font-size: clamp(56px, 10.4vw, 150px); font-weight: 380; }
 .m-cta .pill { height: 60px; padding: 0 30px; font-weight: 700; }
 
 @media (max-width: 760px) {
-  .swipe .t1, .swipe .t2 { top: 14svh; white-space: normal; max-width: 84vw; font-size: min(8.6vw, 7svh); }
-  .swipe .t1 { right: calc(100vw + 6vw); }
-  .swipe .t2 { left: calc(100vw + 6vw); }
+  .swipe .t1, .swipe .t2, .swipe.js .t2 { top: 14svh; font-size: min(7vw, 6svh); }
   .swipe .kb { width: min(160vw, 104svh); top: 54%; }
     .m-cta { padding-top: 80px; padding-bottom: 100px; }
 }
