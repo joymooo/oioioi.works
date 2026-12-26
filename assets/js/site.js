@@ -77,12 +77,17 @@
 
   /* ---------- Scroll: parallax hero photo + reading progress ---------- */
   var hero = document.querySelector('[data-parallax]');
+  function ease(t) { t = Math.min(Math.max(t, 0), 1); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  var swipes = Array.prototype.map.call(document.querySelectorAll('[data-swipe]'), function (el) {
+    return { el: el, strip: el.querySelector('.strip'), dots: Array.prototype.slice.call(el.querySelectorAll('.dots i')) };
+  });
+  window.addEventListener('resize', function () { requestAnimationFrame(onScroll); });
   var bar = document.querySelector('.progress');
   var ticking = false;
   function onScroll() {
     var y = window.scrollY || 0;
     // plain parallax: the photo drifts down a little slower than the page; no zoom
-    if (hero && !reduced() && y < 1200 && window.innerWidth > 760) {
+    if (hero && !reduced() && y < 1200 && (window.innerWidth > 760 || hero.hasAttribute('data-parallax-all'))) {
       var base = getComputedStyle(hero).getPropertyValue('--pbase').trim();
       base = base && base !== 'none' ? base + ' ' : '';
       hero.style.transform = base + 'translate3d(0,' + (y * 0.2).toFixed(1) + 'px,0)';
@@ -91,6 +96,14 @@
       var max = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
     }
+    // swipe banner: the page scrolls the pinned strip sideways, like swiping to the next post image
+    swipes.forEach(function (sw) {
+      var r = sw.el.getBoundingClientRect(), run = sw.el.offsetHeight - window.innerHeight;
+      var p = run > 0 ? Math.min(Math.max(-r.top / run, 0), 1) : 0;
+      var s = reduced() ? (p > 0.5 ? 1 : 0) : ease((p - 0.18) / 0.64);   // hold, swipe, hold
+      sw.strip.style.transform = 'translate3d(' + (-s * window.innerWidth).toFixed(1) + 'px,0,0)';
+      sw.dots.forEach(function (d, i) { d.classList.toggle('on', i === (s >= 0.5 ? 1 : 0)); });
+    });
     ticking = false;
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });

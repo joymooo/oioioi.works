@@ -22,6 +22,14 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/newsreader-latin-opsz-normal.woff2") format("woff2-variations");
+}
+
 :root {
   --stone: #dedbd5;      /* matches the render backgrounds */
   --paper: #f4f2ee;
@@ -220,6 +228,39 @@ a.row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .cta { display: flex; flex-direction: column; align-items: center; gap: 36px; padding-top: 120px; padding-bottom: 120px; background: var(--ink); color: var(--paper); text-align: center; }
 .cta h2 { font-size: clamp(56px, 8vw, 132px); }
 .cta .pill { background: var(--gold); color: var(--ink); height: 60px; padding: 0 30px; font-weight: 700; }
+
+/* ---------- Magnolia, promo style (beige, serif headings) ---------- */
+body.theme-promo { background: #d3cab9; }
+.serif { font-family: "Newsreader", Georgia, serif; font-variation-settings: "opsz" 72; font-weight: 400; letter-spacing: -0.035em; line-height: .98; }
+.serif.light { font-weight: 250; }
+.m-hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; }
+.m-hero h1 { position: absolute; left: 0; right: 0; top: 13svh; text-align: center; font-size: min(clamp(64px, 10.4vw, 150px), 20svh); font-weight: 420; z-index: 1; }
+.m-hero .hero-img { --pbase: translateX(-50%); position: absolute; left: 50%; top: 36svh; width: min(420px, 62vw, 46svh); transform: translateX(-50%); will-change: transform; }
+
+.swipe { position: relative; height: 260vh; height: 260svh; border-top: 1px solid rgba(20, 20, 20, .18); }
+.swipe .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.swipe .strip { position: absolute; top: 0; bottom: 0; left: 0; width: 200vw; will-change: transform; }
+.swipe .t1, .swipe .t2 { position: absolute; top: 17svh; font-size: min(clamp(30px, 4.45vw, 64px), 9svh); line-height: 1.05; white-space: nowrap; }
+.swipe .t1 { right: calc(100vw + 5.5vw); text-align: right; }
+.swipe .t2 { left: calc(100vw + 4vw); }
+.swipe .kb { position: absolute; left: 100vw; top: 58%; width: min(1360px, 94vw, 104svh); transform: translate(-50%, -50%); }
+.swipe .avail { position: absolute; right: 7vw; bottom: 9svh; font-size: min(clamp(36px, 4.45vw, 64px), 10svh); font-weight: 380; }
+.swipe .dots { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; gap: 8px; }
+.swipe .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(20, 20, 20, .25); transition: background .3s; }
+.swipe .dots i.on { background: var(--ink); }
+
+.m-cta { display: flex; flex-direction: column; align-items: center; gap: 40px; padding-top: 120px; padding-bottom: 150px; text-align: center; }
+.m-cta h2 { font-size: clamp(56px, 10.4vw, 150px); font-weight: 380; }
+.m-cta .pill { height: 60px; padding: 0 30px; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .swipe .t1, .swipe .t2 { top: 14svh; white-space: normal; max-width: 84vw; font-size: min(8.6vw, 7svh); }
+  .swipe .t1 { right: calc(100vw + 6vw); }
+  .swipe .t2 { left: calc(100vw + 6vw); }
+  .swipe .kb { width: min(160vw, 104svh); top: 54%; }
+  .swipe .avail { right: 6vw; bottom: 12svh; font-size: min(9.4vw, 7svh); }
+  .m-cta { padding-top: 80px; padding-bottom: 100px; }
+}
 
 /* ---------- Footer ---------- */
 .foot { padding-top: 72px; padding-bottom: 40px; background: var(--paper); }

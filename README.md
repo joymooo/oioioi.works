@@ -7,7 +7,7 @@ The OIOIOI.WORKS website: plain HTML and CSS with no build step, hosted free on 
 | Path | Page |
 |---|---|
 | `index.html` | Home: hero, Projects list, About, footer (new design) |
-| `magnolia/` | Magnolia project page (new design) |
+| `magnolia/` | Magnolia page in the Instagram promo style: beige, serif headings, and a swipe banner that slides sideways as you scroll (`data-swipe`) |
 | `fearless/` | Fearless product page (original design; not on sale, Buy buttons removed) |
 | `shop-fearless/` | Fearless shop page (orders closed) |
 | `kohi/` | Kohi **template**, not linked yet |
@@ -17,7 +17,7 @@ The OIOIOI.WORKS website: plain HTML and CSS with no build step, hosted free on 
 | `assets/css/site.css` | Styles for the original-design pages (Fearless, shop, Kohi, 404) |
 | `assets/js/site.js` | Menu, hover previews, scroll reveals, parallax, progress bar |
 | `assets/img/` | Images, in one folder per project |
-| `assets/fonts/` | Archivo, a free stand-in for Pragmatica Extended (SIL Open Font License) |
+| `assets/fonts/` | Archivo (stand-in for Pragmatica Extended) and Newsreader (stand-in for the Magnolia promo serif), both SIL Open Font License |
 
 Links between pages are relative (`../magnolia/`), so the site works both at the temporary
 `joymooo.github.io/oioioi.works/` address and at `oioioi.works`.

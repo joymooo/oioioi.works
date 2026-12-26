@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAGNOLIA. — OIOIOI.WORKS</title>
-<meta name="description" content="Magnolia, a keyboard by OIOIOI. Coming soon.">
+<meta name="description" content="Magnolia, a keyboard by OIOIOI. A layout with all you need, and nothing you don’t. Available soon.">
 <meta property="og:title" content="MAGNOLIA. — OIOIOI.WORKS">
-<meta property="og:description" content="Magnolia, a keyboard by OIOIOI. Coming soon.">
+<meta property="og:description" content="Magnolia, a keyboard by OIOIOI. A layout with all you need, and nothing you don’t. Available soon.">
 <meta property="og:image" content="https://oioioi.works/assets/img/brand/oioioi-wordmark.png">
 <link rel="icon" href="../assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/v2.css">
 <script src="../assets/js/site.js" defer></script>
 </head>
-<body>
+<body class="theme-promo">
 <div class="progress" aria-hidden="true"></div>
 <header class="chrome">
   <a class="logo press" href="../" aria-label="OIOIOI.WORKS home"><img src="../assets/img/brand/oioioi-wordmark.svg" alt="OIOIOI." width="1876" height="560"></a>
@@ -23,59 +24,27 @@
   </button>
 </header>
 <main>
-  <section class="p-hero pad">
-    <img class="hero-img" data-parallax src="../assets/img/magnolia/magnolia-top.webp" srcset="../assets/img/magnolia/magnolia-top-1200.webp 1200w, ../assets/img/magnolia/magnolia-top.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Magnolia from above, with cream, charcoal and yellow keycaps" fetchpriority="high">
-    <h1><img src="../assets/img/projects/magnolia-navbanner.png" alt="Magnolia." width="1920" height="360"></h1>
-    <div class="bar pad small">
-      <span style="display: flex; align-items: center; gap: 12px"><span class="cue" aria-hidden="true"></span>Scroll</span>
-      <span>Coming soon.</span>
-    </div>
+  <section class="m-hero">
+    <h1 class="serif">Magnolia.</h1>
+    <img class="hero-img" data-parallax data-parallax-all src="../assets/img/magnolia/hero-underside.webp" width="679" height="976" alt="The underside of Magnolia: polished case with brass showing through five long vents" fetchpriority="high">
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="track disp" style="font-size: clamp(36px, 4.4vw, 64px); line-height: 1; padding: 22px 0; letter-spacing: -0.07em">
-      <span>Magnolia. — Coming soon. — Magnolia. — Coming soon. —&nbsp;</span><span>Magnolia. — Coming soon. — Magnolia. — Coming soon. —&nbsp;</span>
-    </div>
-  </div>
-
-  <section class="split pad" style="align-items: end">
-    <div class="text" style="grid-column: span 4; padding-bottom: 12px">
-      <span class="small" data-reveal="fade">01 / 03</span>
-      <h2 class="disp" data-reveal="lines"><span class="ln"><span>Top.</span></span></h2>
-    </div>
-    <figure class="zoom" data-reveal="wipe" style="grid-column: span 8"><img src="../assets/img/magnolia/magnolia-top.webp" srcset="../assets/img/magnolia/magnolia-top-1200.webp 1200w, ../assets/img/magnolia/magnolia-top.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Magnolia from above" style="aspect-ratio: 16 / 10" loading="lazy" decoding="async"></figure>
-  </section>
-
-  <section class="over">
-    <figure class="zoom" data-reveal="wipe"><img src="../assets/img/magnolia/magnolia-rear.webp" srcset="../assets/img/magnolia/magnolia-rear-1200.webp 1200w, ../assets/img/magnolia/magnolia-rear.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Rear of Magnolia, with the magnolia emblem and a gold USB-C surround" style="aspect-ratio: 16 / 7.5" loading="lazy" decoding="async"></figure>
-    <div class="cap">
-      <div style="display: flex; flex-direction: column; gap: 18px">
-        <span class="small" data-reveal="fade">02 / 03</span>
-        <h2 class="disp" data-reveal="lines"><span class="ln"><span>Rear.</span></span></h2>
+  <!-- Swipe banner: like the Instagram carousel, the keyboard straddles the seam between two frames.
+       Scrolling slides from the first frame to the second. -->
+  <section class="swipe" data-swipe aria-label="A layout with all you need, and nothing you don’t. Available soon.">
+    <div class="pin">
+      <div class="strip">
+        <p class="serif light t1" aria-hidden="true">A layout with all you need,</p>
+        <p class="serif light t2" aria-hidden="true">and nothing you don’t.</p>
+        <img class="kb" src="../assets/img/magnolia/banner-top.webp" srcset="../assets/img/magnolia/banner-top-1200.webp 1200w, ../assets/img/magnolia/banner-top.webp 2000w" sizes="(max-width: 760px) 160vw, 94vw" width="2000" height="1056" alt="Magnolia from above, with cream, charcoal and yellow keycaps" loading="lazy" decoding="async">
+        <p class="serif avail" aria-hidden="true">Available soon.</p>
       </div>
-      <div class="small" data-reveal="fade" style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip">Magnolia emblem</span><span class="chip">Gold USB-C surround</span></div>
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
     </div>
   </section>
 
-  <section class="split pad" style="align-items: center">
-    <figure class="zoom" data-reveal="wipe" style="grid-column: span 6"><img src="../assets/img/magnolia/magnolia-bottom.webp" srcset="../assets/img/magnolia/magnolia-bottom-1200.webp 1200w, ../assets/img/magnolia/magnolia-bottom.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Underside of Magnolia, polished case with brass showing through five long vents" style="aspect-ratio: 16 / 10" loading="lazy" decoding="async"></figure>
-    <div class="text" style="grid-column: 7 / span 6; padding-left: 2vw">
-      <span class="small" data-reveal="fade">03 / 03</span>
-      <h2 class="disp" data-reveal="lines"><span class="ln"><span>Bottom.</span></span></h2>
-    </div>
-  </section>
-
-  <section class="specs pad">
-    <h2 class="disp" data-reveal="lines"><span class="ln"><span>Details.</span></span></h2>
-    <div class="grid" data-reveal="fade">
-      <div><div class="k">Case</div><div class="v">Aluminium</div></div>
-      <div><div class="k">Weight</div><div class="v">Brass</div></div>
-      <div><div class="k">Hardware</div><div class="v">Steel</div></div>
-    </div>
-  </section>
-
-  <section class="cta pad">
-    <h2 class="disp" data-reveal="lines"><span class="ln"><span>Coming</span></span><span class="ln"><span>soon.</span></span></h2>
+  <section class="m-cta pad">
+    <h2 class="serif" data-reveal="lines"><span class="ln"><span>Available soon.</span></span></h2>
     <a class="pill press" href="mailto:logan@oioioi.works?subject=Magnolia"><span class="roll"><span>Ask about Magnolia</span><span aria-hidden="true">Ask about Magnolia</span></span><span class="arrow" aria-hidden="true">→</span></a>
   </section>
 </main>
