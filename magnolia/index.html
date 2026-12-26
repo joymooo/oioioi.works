@@ -4,65 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAGNOLIA. — OIOIOI.WORKS</title>
-<meta name="description" content="OIOIOI is a design studio from South Korea that seeks to create beautiful things that spark as much joy in use as they do in sight.">
+<meta name="description" content="Magnolia, a keyboard by OIOIOI. Coming soon.">
 <meta property="og:title" content="MAGNOLIA. — OIOIOI.WORKS">
-<meta property="og:description" content="OIOIOI is a design studio from South Korea that seeks to create beautiful things that spark as much joy in use as they do in sight.">
+<meta property="og:description" content="Magnolia, a keyboard by OIOIOI. Coming soon.">
 <meta property="og:image" content="https://oioioi.works/assets/img/brand/oioioi-wordmark.png">
 <link rel="icon" href="../assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css">
-<meta name="robots" content="noindex">
-<style>.project{--accent:#28282a;} /* change to Magnolia's colour */</style>
+<link rel="stylesheet" href="../assets/css/v2.css">
+<script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-  <a class="mark" href="../" aria-label="OIOIOI.WORKS home"><svg viewBox="0 60 1876 372" role="img" aria-label="OIOIOI."><path d="M9,246c0-114,86.5-183.5,212-183.5s212,69.5,212,183.5-87,183.5-212,183.5S9,360,9,246ZM320.5,246c0-68.5-40.5-105-99.5-105s-100,36.5-100,105,40.5,105.5,100,105.5,99.5-37,99.5-105.5Z"/><path d="M458,71h108v350h-108V71Z"/><path d="M591.5,246c0-114,86.5-183.5,212-183.5s212,69.5,212,183.5-87,183.5-212,183.5-212-69.5-212-183.5ZM903,246c0-68.5-40.5-105-99.5-105s-100,36.5-100,105,40.5,105.5,100,105.5,99.5-37,99.5-105.5Z"/><path d="M1040.5,71h108v350h-108V71Z"/><path d="M1173.99,246c0-114,86.5-183.5,212-183.5s212,69.5,212,183.5-87,183.5-212,183.5-212-69.5-212-183.5ZM1485.49,246c0-68.5-40.5-105-99.5-105s-100,36.5-100,105,40.5,105.5,100,105.5,99.5-37,99.5-105.5Z"/><path d="M1622.99,71h108v350h-108V71Z"/><path d="M1758.49,336h106.5v85h-106.5v-85Z"/></svg></a>
-  <nav><a href="../projects/">Projects</a><a href="../about/">About</a></nav>
+<div class="progress" aria-hidden="true"></div>
+<header class="chrome">
+  <a class="logo press" href="../" aria-label="OIOIOI.WORKS home"><img src="../assets/img/brand/oioioi-wordmark.svg" alt="OIOIOI." width="1876" height="560"></a>
+  <button type="button" class="pill press" data-menu-open aria-controls="menu" aria-expanded="false">
+    <span class="roll"><span>Menu</span><span aria-hidden="true">Menu</span></span>
+    <svg aria-hidden="true" width="20" height="10" viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 1h20M6 9h14"/></svg>
+  </button>
 </header>
-<!-- TEMPLATE: delete this note once the page is filled in. -->
-<p class="template-note">This page is a template. The dashed boxes and grey text are placeholders.</p>
-<main class="project">
-
-  <section class="panel paper hero">
-    <div class="slot has-bottom-label" data-label="Hero render"></div>
-    <div class="panel-head">
-      <h1 class="banner-title"><img src="../assets/img/projects/magnolia-navbanner.png" width="1920" height="360" alt="Magnolia."></h1>
-      <p class="sub">Coming soon.</p>
-      <!-- <a class="btn" href="STRIPE-PAYMENT-LINK">Buy.</a> -->
+<main>
+  <section class="p-hero pad">
+    <img class="hero-img" data-parallax src="../assets/img/magnolia/magnolia-top.webp" srcset="../assets/img/magnolia/magnolia-top-1200.webp 1200w, ../assets/img/magnolia/magnolia-top.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Magnolia from above, with cream, charcoal and yellow keycaps" fetchpriority="high">
+    <h1><img src="../assets/img/projects/magnolia-navbanner.png" alt="Magnolia." width="1920" height="360"></h1>
+    <div class="bar pad small">
+      <span style="display: flex; align-items: center; gap: 12px"><span class="cue" aria-hidden="true"></span>Scroll</span>
+      <span>Coming soon.</span>
     </div>
   </section>
 
-  <section class="panel">
-    <div class="slot has-bottom-label" data-label="Feature render 1"></div>
-    <div class="panel-head"><h2 class="display placeholder-text">Headline one.</h2></div>
+  <div class="marquee" aria-hidden="true">
+    <div class="track disp" style="font-size: clamp(36px, 4.4vw, 64px); line-height: 1; padding: 22px 0; letter-spacing: -0.07em">
+      <span>Magnolia. — Coming soon. — Magnolia. — Coming soon. —&nbsp;</span><span>Magnolia. — Coming soon. — Magnolia. — Coming soon. —&nbsp;</span>
+    </div>
+  </div>
+
+  <section class="split pad" style="align-items: end">
+    <div class="text" style="grid-column: span 4; padding-bottom: 12px">
+      <span class="small" data-reveal="fade">01 / 03</span>
+      <h2 class="disp" data-reveal="lines"><span class="ln"><span>Top.</span></span></h2>
+    </div>
+    <figure class="zoom" data-reveal="wipe" style="grid-column: span 8"><img src="../assets/img/magnolia/magnolia-top.webp" srcset="../assets/img/magnolia/magnolia-top-1200.webp 1200w, ../assets/img/magnolia/magnolia-top.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Magnolia from above" style="aspect-ratio: 16 / 10" loading="lazy" decoding="async"></figure>
   </section>
 
-  <section class="panel">
-    <div class="slot has-bottom-label" data-label="Feature render 2"></div>
-    <div class="panel-head"><h2 class="display placeholder-text">Headline two.</h2></div>
-  </section>
-
-  <section class="details">
-    <h3 class="display">Additional details.</h3>
-    <div class="grid-3">
-      <figure class="figure"><div class="slot" data-label="Detail image 1"></div><figcaption class="placeholder-text">Caption</figcaption></figure>
-      <figure class="figure"><div class="slot" data-label="Detail image 2"></div><figcaption class="placeholder-text">Caption</figcaption></figure>
-      <figure class="figure"><div class="slot" data-label="Detail image 3"></div><figcaption class="placeholder-text">Caption</figcaption></figure>
-    </div>
-    <div class="grid-3 specs placeholder-text">
-      <ul class="spec-list"><li class="label">Materials Specifications:</li><li>—</li><li>—</li></ul>
-      <ul class="spec-list"><li class="label">Usability Specifications:</li><li>—</li><li>—</li></ul>
-      <ul class="spec-list"><li class="label">Relevant Dates:</li><li>—</li><li>—</li></ul>
+  <section class="over">
+    <figure class="zoom" data-reveal="wipe"><img src="../assets/img/magnolia/magnolia-rear.webp" srcset="../assets/img/magnolia/magnolia-rear-1200.webp 1200w, ../assets/img/magnolia/magnolia-rear.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Rear of Magnolia, with the magnolia emblem and a gold USB-C surround" style="aspect-ratio: 16 / 7.5" loading="lazy" decoding="async"></figure>
+    <div class="cap">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <span class="small" data-reveal="fade">02 / 03</span>
+        <h2 class="disp" data-reveal="lines"><span class="ln"><span>Rear.</span></span></h2>
+      </div>
+      <div class="small" data-reveal="fade" style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip">Magnolia emblem</span><span class="chip">Gold USB-C surround</span></div>
     </div>
   </section>
 
-  <section class="buy">
-    <!-- <a class="btn big" href="STRIPE-PAYMENT-LINK">Buy Now.</a> -->
-    <div class="videos">
-      <div class="slot" data-label="Video 1 (YouTube embed)"></div>
-      <div class="slot" data-label="Video 2 (YouTube embed)"></div>
+  <section class="split pad" style="align-items: center">
+    <figure class="zoom" data-reveal="wipe" style="grid-column: span 6"><img src="../assets/img/magnolia/magnolia-bottom.webp" srcset="../assets/img/magnolia/magnolia-bottom-1200.webp 1200w, ../assets/img/magnolia/magnolia-bottom.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Underside of Magnolia, polished case with brass showing through five long vents" style="aspect-ratio: 16 / 10" loading="lazy" decoding="async"></figure>
+    <div class="text" style="grid-column: 7 / span 6; padding-left: 2vw">
+      <span class="small" data-reveal="fade">03 / 03</span>
+      <h2 class="disp" data-reveal="lines"><span class="ln"><span>Bottom.</span></span></h2>
     </div>
+  </section>
+
+  <section class="specs pad">
+    <h2 class="disp" data-reveal="lines"><span class="ln"><span>Details.</span></span></h2>
+    <div class="grid" data-reveal="fade">
+      <div><div class="k">Case</div><div class="v">Aluminium</div></div>
+      <div><div class="k">Weight</div><div class="v">Brass</div></div>
+      <div><div class="k">Hardware</div><div class="v">Steel</div></div>
+    </div>
+  </section>
+
+  <section class="cta pad">
+    <h2 class="disp" data-reveal="lines"><span class="ln"><span>Coming</span></span><span class="ln"><span>soon.</span></span></h2>
+    <a class="pill press" href="mailto:logan@oioioi.works?subject=Magnolia"><span class="roll"><span>Ask about Magnolia</span><span aria-hidden="true">Ask about Magnolia</span></span><span class="arrow" aria-hidden="true">→</span></a>
   </section>
 </main>
+<footer class="foot pad">
+  <div class="links">
+    <nav aria-label="Footer"><a class="ul-in" href="../">Home</a><a class="ul-in" href="../#about">About</a></nav>
+    <a class="ul-in" href="mailto:logan@oioioi.works">logan@oioioi.works</a>
+  </div>
+  <img class="mark" data-reveal="fade" src="../assets/img/brand/oioioi-wordmark.svg" alt="OIOIOI." width="1876" height="560">
+  <div class="fine"><span>Design studio from South Korea</span><span>© OIOIOI.WORKS</span></div>
+</footer>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-top">
+    <a class="logo" href="../" aria-label="OIOIOI.WORKS home"><img src="../assets/img/brand/oioioi-wordmark.svg" alt="OIOIOI." width="1876" height="560"></a>
+    <button type="button" class="pill press" data-menu-close>
+      <span class="roll"><span>Close</span><span aria-hidden="true">Close</span></span>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+  </div>
+  <nav class="list" aria-label="Main" data-preview-list>
+    <div class="hl" aria-hidden="true"></div>
+    <a class="row" href="../fearless/" data-preview="fearless"><span class="meta small slide"><span>01</span><span class="muted">65% keyboard</span></span><span class="slide" style="display: flex; justify-content: center"><img class="banner" src="../assets/img/projects/fearless-navbanner.png" alt="Fearless." width="1920" height="360"></span><svg class="go" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17h22M19 8l9 9-9 9"/></svg></a>
+    <div class="hl" aria-hidden="true"></div>
+    <a class="row" href="../magnolia/" data-preview="magnolia" aria-current="page"><span class="meta small slide"><span>02</span><span class="muted"><span class="dot" aria-hidden="true"></span>You are here</span></span><span class="slide" style="display: flex; justify-content: center"><img class="banner" src="../assets/img/projects/magnolia-navbanner.png" alt="Magnolia." width="1920" height="360"></span><svg class="go" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17h22M19 8l9 9-9 9"/></svg></a>
+    <div class="hl" aria-hidden="true"></div>
+    <div class="row" data-preview="kohi"><span class="meta small slide"><span>03</span><span class="muted">Coming soon</span></span><span class="slide" style="display: flex; justify-content: center"><img class="banner" src="../assets/img/projects/kohi-navbanner.png" alt="Kohi." width="1920" height="360"></span><span></span></div>
+    <div class="hl" aria-hidden="true"></div>
+    <a class="row" href="../#about" data-preview="about"><span class="meta small slide"><span>04</span><span class="muted">Studio</span></span><span class="slide" style="display: flex; justify-content: center"><span class="disp word">About.</span></span><svg class="go" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17h22M19 8l9 9-9 9"/></svg></a>
+    <div class="hl" aria-hidden="true"></div>
+    <div class="preview" aria-hidden="true"><div class="card">
+      <img data-for="fearless" src="../assets/img/fearless/topdown-1200.webp" alt="" loading="lazy">
+      <img data-for="magnolia" src="../assets/img/magnolia/magnolia-top-1200.webp" alt="" loading="lazy">
+    </div></div>
+  </nav>
+  <div class="menu-foot"><span>Design studio from South Korea</span><a class="ul" href="mailto:logan@oioioi.works">logan@oioioi.works</a></div>
+</div>
 </body>
 </html>

@@ -10,19 +10,104 @@
 <meta property="og:image" content="https://oioioi.works/assets/img/brand/oioioi-wordmark.png">
 <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script src="assets/js/site.js" defer></script>
 </head>
 <body>
-<main class="home">
-  <section class="home-hero">
-    <h1 class="display">OIOIOI.WORKS</h1>
-    <p class="display tagline">Design studio from South Korea</p>
+<header class="chrome">
+  <a class="logo press" href="./" aria-label="OIOIOI.WORKS home"><img src="assets/img/brand/oioioi-wordmark.svg" alt="OIOIOI." width="1876" height="560"></a>
+  <button type="button" class="pill press" data-menu-open aria-controls="menu" aria-expanded="false">
+    <span class="roll"><span>Menu</span><span aria-hidden="true">Menu</span></span>
+    <svg aria-hidden="true" width="20" height="10" viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 1h20M6 9h14"/></svg>
+  </button>
+</header>
+<main>
+  <section class="home-hero pad">
+    <h1 class="disp">OIOIOI.WORKS</h1>
+    <p class="disp tagline">Design studio from South Korea</p>
+    <div class="stage">
+      <img class="hero-img" data-parallax="centered" src="assets/img/magnolia/magnolia-top.webp" srcset="assets/img/magnolia/magnolia-top-1200.webp 1200w, assets/img/magnolia/magnolia-top.webp 2400w" sizes="(max-width: 760px) 112vw, 92vw" width="2400" height="1350" alt="Magnolia keyboard from above, with cream, charcoal and yellow keycaps" fetchpriority="high">
+      <div class="intro body">
+        <p style="margin-bottom: 12px">OIOIOI seeks to create beautiful things that spark as much joy in use as they do in sight.</p>
+        <p>→ <a class="ul" href="#projects">View projects.</a></p>
+        <p>→ <a class="ul" href="#about">About OIOIOI.</a></p>
+      </div>
+      <a class="latest small" href="magnolia/" style="text-decoration: none">
+        <span class="muted" style="display: block">Latest</span>
+        <span style="display: flex; align-items: center; gap: 8px; justify-content: flex-end; margin-top: 6px"><span class="dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--gold)"></span><span class="ul-in">Magnolia. Coming soon.</span></span>
+      </a>
+    </div>
+    <div class="scroll small" aria-hidden="true"><span class="cue"></span>Scroll</div>
   </section>
-  <section class="home-intro">
-    <p class="lede">OIOIOI seeks to create beautiful things that spark as much joy in use as they do in sight.</p>
-    <p>→ <a class="link" href="projects/">View projects.</a></p>
-    <p>→ <a class="link" href="about/">About OIOIOI.</a></p>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track disp" style="font-size: clamp(28px, 2.8vw, 40px); letter-spacing: -0.06em; line-height: 1; padding: 16px 0">
+      <span>OIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOI</span><span>OIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOIOI</span>
+    </div>
+  </div>
+
+  <section class="projects pad" id="projects">
+    <div class="head">
+      <h2 class="disp" data-reveal="lines" style="font-size: clamp(40px, 8.6vw, 124px)"><span class="ln"><span>Projects.</span></span></h2>
+      <span class="small muted">(03)</span>
+    </div>
+    <div class="list" data-preview-list data-reveal="fade">
+    <div class="hl" aria-hidden="true"></div>
+    <a class="row" href="fearless/" data-preview="fearless"><span class="meta small slide"><span>01</span><span class="muted">65% keyboard</span></span><span class="slide" style="display: flex; justify-content: center"><img class="banner" src="assets/img/projects/fearless-navbanner.png" alt="Fearless." width="1920" height="360"></span><svg class="go" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17h22M19 8l9 9-9 9"/></svg></a>
+    <div class="hl" aria-hidden="true"></div>
+    <a class="row" href="magnolia/" data-preview="magnolia"><span class="meta small slide"><span>02</span><span class="muted">Coming soon</span></span><span class="slide" style="display: flex; justify-content: center"><img class="banner" src="assets/img/projects/magnolia-navbanner.png" alt="Magnolia." width="1920" height="360"></span><svg class="go" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17h22M19 8l9 9-9 9"/></svg></a>
+    <div class="hl" aria-hidden="true"></div>
+    <div class="row" data-preview="kohi"><span class="meta small slide"><span>03</span><span class="muted">Coming soon</span></span><span class="slide" style="display: flex; justify-content: center"><img class="banner" src="assets/img/projects/kohi-navbanner.png" alt="Kohi." width="1920" height="360"></span><span></span></div>
+    <div class="hl" aria-hidden="true"></div>
+    <div class="preview" aria-hidden="true"><div class="card">
+      <img data-for="fearless" src="assets/img/fearless/topdown-1200.webp" alt="" loading="lazy">
+      <img data-for="magnolia" src="assets/img/magnolia/magnolia-top-1200.webp" alt="" loading="lazy">
+    </div></div>
+    </div>
+  </section>
+
+  <section class="about pad" id="about">
+    <h2 class="disp" data-reveal="lines"><span class="ln"><span>About</span></span><span class="ln"><span>OIOIOI.</span></span></h2>
+    <div class="copy" data-reveal="fade">
+      <p>OIOIOI.WORKS is currently a one man operation by me, Logan.</p>
+      <p>I’m a first-year law student with a B.A. in Political Science and in Economics. Industrial design is a hobby of mine, and I’m super thankful that I’ve found an audience that appreciates my work as much as they do.</p>
+      <p>I’m currently based in Cleveland, OH, but you’ll also find me in Boston, MA or Seoul, South Korea.</p>
+      <a class="pill press" href="mailto:logan@oioioi.works"><span class="roll"><span>logan@oioioi.works</span><span aria-hidden="true">logan@oioioi.works</span></span><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
   </section>
 </main>
+<footer class="foot pad">
+  <div class="links">
+    <nav aria-label="Footer"><a class="ul-in" href="./">Home</a><a class="ul-in" href="#about">About</a></nav>
+    <a class="ul-in" href="mailto:logan@oioioi.works">logan@oioioi.works</a>
+  </div>
+  <img class="mark" data-reveal="fade" src="assets/img/brand/oioioi-wordmark.svg" alt="OIOIOI." width="1876" height="560">
+  <div class="fine"><span>Design studio from South Korea</span><span>© OIOIOI.WORKS</span></div>
+</footer>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-top">
+    <a class="logo" href="./" aria-label="OIOIOI.WORKS home"><img src="assets/img/brand/oioioi-wordmark.svg" alt="OIOIOI." width="1876" height="560"></a>
+    <button type="button" class="pill press" data-menu-close>
+      <span class="roll"><span>Close</span><span aria-hidden="true">Close</span></span>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+  </div>
+  <nav class="list" aria-label="Main" data-preview-list>
+    <div class="hl" aria-hidden="true"></div>
+    <a class="row" href="fearless/" data-preview="fearless"><span class="meta small slide"><span>01</span><span class="muted">65% keyboard</span></span><span class="slide" style="display: flex; justify-content: center"><img class="banner" src="assets/img/projects/fearless-navbanner.png" alt="Fearless." width="1920" height="360"></span><svg class="go" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17h22M19 8l9 9-9 9"/></svg></a>
+    <div class="hl" aria-hidden="true"></div>
+    <a class="row" href="magnolia/" data-preview="magnolia"><span class="meta small slide"><span>02</span><span class="muted">Coming soon</span></span><span class="slide" style="display: flex; justify-content: center"><img class="banner" src="assets/img/projects/magnolia-navbanner.png" alt="Magnolia." width="1920" height="360"></span><svg class="go" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17h22M19 8l9 9-9 9"/></svg></a>
+    <div class="hl" aria-hidden="true"></div>
+    <div class="row" data-preview="kohi"><span class="meta small slide"><span>03</span><span class="muted">Coming soon</span></span><span class="slide" style="display: flex; justify-content: center"><img class="banner" src="assets/img/projects/kohi-navbanner.png" alt="Kohi." width="1920" height="360"></span><span></span></div>
+    <div class="hl" aria-hidden="true"></div>
+    <a class="row" href="#about" data-preview="about"><span class="meta small slide"><span>04</span><span class="muted">Studio</span></span><span class="slide" style="display: flex; justify-content: center"><span class="disp word">About.</span></span><svg class="go" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17h22M19 8l9 9-9 9"/></svg></a>
+    <div class="hl" aria-hidden="true"></div>
+    <div class="preview" aria-hidden="true"><div class="card">
+      <img data-for="fearless" src="assets/img/fearless/topdown-1200.webp" alt="" loading="lazy">
+      <img data-for="magnolia" src="assets/img/magnolia/magnolia-top-1200.webp" alt="" loading="lazy">
+    </div></div>
+  </nav>
+  <div class="menu-foot"><span>Design studio from South Korea</span><a class="ul" href="mailto:logan@oioioi.works">logan@oioioi.works</a></div>
+</div>
 </body>
 </html>

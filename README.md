@@ -6,19 +6,36 @@ The OIOIOI.WORKS website: plain HTML and CSS with no build step, hosted free on 
 
 | Path | Page |
 |---|---|
-| `index.html` | Home |
-| `projects/` | Project list (banners) |
-| `about/` | About |
-| `fearless/` | Fearless product page |
+| `index.html` | Home: hero, Projects list, About, footer (new design) |
+| `magnolia/` | Magnolia project page (new design) |
+| `fearless/` | Fearless product page (original design; not on sale, Buy buttons removed) |
 | `shop-fearless/` | Fearless shop page (orders closed) |
-| `magnolia/`, `kohi/` | **Templates** with placeholder text and image boxes |
+| `kohi/` | Kohi **template**, not linked yet |
+| `projects/`, `about/` | Forward to the Projects and About sections of the home page |
 | `404.html` | Not-found page |
-| `assets/css/site.css` | All styles. Colours and sizes are at the top in `:root`. |
+| `assets/css/v2.css` | Styles for the new design: home, Magnolia and the menu |
+| `assets/css/site.css` | Styles for the original-design pages (Fearless, shop, Kohi, 404) |
+| `assets/js/site.js` | Menu, hover previews, scroll reveals, parallax, progress bar |
 | `assets/img/` | Images, in one folder per project |
 | `assets/fonts/` | Archivo, a free stand-in for Pragmatica Extended (SIL Open Font License) |
 
-Links between pages are relative (`../about/`), so the site works both at the temporary
+Links between pages are relative (`../magnolia/`), so the site works both at the temporary
 `joymooo.github.io/oioioi.works/` address and at `oioioi.works`.
+
+## The new design, in short
+
+- **No navbar.** The OIOIOI. logo sits top left and a **Menu** button top right. The menu is a
+  full-screen list: each row is a project banner. Hovering one fades the others back and shows a
+  photo that follows the cursor.
+- The menu's markup is repeated at the bottom of each new-design page (`<div class="menu" id="menu">`).
+  To add a project, add a row there on every page and in the home Projects list. A row with
+  `data-preview="name"` shows the preview image with `data-for="name"`.
+- **Scroll reveals:** add `data-reveal="fade"`, `"lines"` (headlines, with each line in
+  `<span class="ln"><span>…</span></span>`) or `"wipe"` (a frame around a photo) to any element.
+  Only things below the first screen animate. Everything shows immediately for anyone set to
+  reduce motion.
+- A parked 3D model viewer for project pages is described in the project docs
+  (`3d-viewer-parked.md`).
 
 ## Adding an image
 
@@ -45,13 +62,15 @@ compressed (for example with squoosh.app).
 2. On the project or shop page, replace the Buy button's `href` with that link. The spots are
    marked with HTML comments.
 
-## Finishing a template (Magnolia, Kohi)
+## Finishing the Kohi template
 
 - Change `--accent` in the `<style>` line at the top of the page to the project's colour.
 - Replace the grey placeholder text, fill the image slots, then delete the yellow
   `template-note` line and the `placeholder-text` classes.
 - Remove `<meta name="robots" content="noindex">` once the page is ready to show up in search engines.
-- For Kohi, also turn its banner into a link on `projects/index.html` (see the comment there).
+- To launch it, turn the Kohi row into a link (`<a class="row" href="kohi/" …>`) in the home
+  Projects list and in the menu on each new-design page. Better still, rebuild it in the new design
+  by copying `magnolia/index.html`.
 
 ## Switching to the real font later
 
