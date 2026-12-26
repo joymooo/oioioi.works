@@ -81,9 +81,11 @@
   var ticking = false;
   function onScroll() {
     var y = window.scrollY || 0;
+    // plain parallax: the photo drifts down a little slower than the page; no zoom
     if (hero && !reduced() && y < 1200 && window.innerWidth > 760) {
-      var base = hero.getAttribute('data-parallax') === 'centered' ? 'translate(-50%,-50%) ' : '';
-      hero.style.transform = base + 'translate3d(0,' + (y * 0.18).toFixed(1) + 'px,0) scale(' + (1 + y / 4000).toFixed(4) + ')';
+      var base = getComputedStyle(hero).getPropertyValue('--pbase').trim();
+      base = base && base !== 'none' ? base + ' ' : '';
+      hero.style.transform = base + 'translate3d(0,' + (y * 0.2).toFixed(1) + 'px,0)';
     }
     if (bar) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
